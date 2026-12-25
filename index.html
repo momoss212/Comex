@@ -91,10 +91,11 @@
       <p>Laisse ton email, on te prévient dès l'ouverture.</p>
       <form id="newsletter-form" novalidate>
         <label class="visually-hidden" for="newsletter-email">Adresse email</label>
-        <input id="newsletter-email" type="email" placeholder="ton@email.fr" autocomplete="email" required>
-        <button class="button button-primary" type="submit">Je m'inscris</button>
+        <input id="newsletter-email" type="email" placeholder="ton@email.fr" autocomplete="email" required aria-describedby="newsletter-privacy">
+        <button id="newsletter-submit" class="button button-primary" type="submit">Je m'inscris</button>
       </form>
       <p id="newsletter-message" role="status" aria-live="polite"></p>
+      <p id="newsletter-privacy" class="privacy-note">Ton email servira uniquement à te prévenir du lancement. Tu peux te désinscrire à tout moment. <a href="confidentialite.html">Politique de confidentialité</a></p>
     </section>
   </main>
 

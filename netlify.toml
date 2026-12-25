@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Variables à définir dans Netlify (Site settings > Environment variables),
+# jamais dans ce fichier ni dans Git :
+#   BREVO_API_KEY          clé API Brevo (secret)
+#   BREVO_LIST_ID          id numérique de la liste "Lancement Comex"
+#   BREVO_DOI_TEMPLATE_ID  id numérique du modèle d'email double opt-in
+#   BREVO_REDIRECT_URL     optionnel, sinon https://<domaine>/confirmation.html
