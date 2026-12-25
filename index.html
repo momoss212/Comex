@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comex — votre nouvelle boutique en ligne. Découvrez bientôt nos produits.">
+  <title>Comex — Boutique en ligne</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="Comex, accueil">Comex<span>.</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#produits">Produits</a>
+      <a href="#categories">Catégories</a>
+      <a href="#avantages">Avantages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-button" type="button" aria-label="Panier">
+      Panier <span id="cart-count" class="cart-count">0</span>
+    </button>
+  </header>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Nouvelle boutique</p>
+        <h1>Bienvenue chez Comex.</h1>
+        <p class="hero-subtitle">Des produits choisis avec soin, livrés chez vous simplement. La boutique ouvre bientôt — restez dans la boucle.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#produits">Découvrir les produits</a>
+          <a class="button button-ghost" href="#newsletter">Être prévenu du lancement</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card card-a"></div>
+        <div class="hero-card card-b"></div>
+        <div class="hero-card card-c"></div>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <h2>Catégories</h2>
+      <p class="section-subtitle">À définir ensemble selon ce que Comex vendra.</p>
+      <div class="grid grid-categories">
+        <article class="category-card"><h3>Catégorie 1</h3><p>Bientôt disponible</p></article>
+        <article class="category-card"><h3>Catégorie 2</h3><p>Bientôt disponible</p></article>
+        <article class="category-card"><h3>Catégorie 3</h3><p>Bientôt disponible</p></article>
+        <article class="category-card"><h3>Catégorie 4</h3><p>Bientôt disponible</p></article>
+      </div>
+    </section>
+
+    <section id="produits" class="section">
+      <h2>Produits en avant</h2>
+      <p class="section-subtitle">Emplacements prêts à recevoir tes vrais produits, photos et prix.</p>
+      <div class="grid grid-products">
+        <article class="product-card">
+          <div class="product-visual visual-1" aria-hidden="true"></div>
+          <h3>Produit 1</h3>
+          <p class="product-price">Prix bientôt</p>
+          <button class="button button-primary add-to-cart" type="button">Ajouter au panier</button>
+        </article>
+        <article class="product-card">
+          <div class="product-visual visual-2" aria-hidden="true"></div>
+          <h3>Produit 2</h3>
+          <p class="product-price">Prix bientôt</p>
+          <button class="button button-primary add-to-cart" type="button">Ajouter au panier</button>
+        </article>
+        <article class="product-card">
+          <div class="product-visual visual-3" aria-hidden="true"></div>
+          <h3>Produit 3</h3>
+          <p class="product-price">Prix bientôt</p>
+          <button class="button button-primary add-to-cart" type="button">Ajouter au panier</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="avantages" class="section">
+      <h2>Pourquoi Comex</h2>
+      <div class="grid grid-advantages">
+        <article class="advantage-card"><h3>Livraison simple</h3><p>Expédition rapide et suivi de commande clair.</p></article>
+        <article class="advantage-card"><h3>Paiement sécurisé</h3><p>Des moyens de paiement fiables et protégés.</p></article>
+        <article class="advantage-card"><h3>Support réactif</h3><p>Une réponse rapide quand tu as une question.</p></article>
+      </div>
+    </section>
+
+    <section id="newsletter" class="section newsletter">
+      <h2>Être prévenu du lancement</h2>
+      <p>Laisse ton email, on te prévient dès l'ouverture.</p>
+      <form id="newsletter-form" novalidate>
+        <label class="visually-hidden" for="newsletter-email">Adresse email</label>
+        <input id="newsletter-email" type="email" placeholder="ton@email.fr" autocomplete="email" required>
+        <button class="button button-primary" type="submit">Je m'inscris</button>
+      </form>
+      <p id="newsletter-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <p class="logo">Comex<span>.</span></p>
+    <p>Boutique en cours de création.</p>
+    <p>© <span id="year"></span> Comex — Tous droits réservés.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
