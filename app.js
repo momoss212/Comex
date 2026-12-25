@@ -24,9 +24,12 @@ document.querySelectorAll(".add-to-cart").forEach((button) => {
 
 const form = document.getElementById("newsletter-form");
 const emailInput = document.getElementById("newsletter-email");
+const submitButton = document.getElementById("newsletter-submit");
 const message = document.getElementById("newsletter-message");
 
-form.addEventListener("submit", (event) => {
+// US_01 — envoi à la fonction serveur, qui appelle Brevo en double opt-in.
+// Aucun succès affiché sans réponse positive du serveur (donc de Brevo).
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const email = emailInput.value.trim();
   const looksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -34,7 +37,26 @@ form.addEventListener("submit", (event) => {
     message.textContent = "Vérifie ton adresse email, elle semble incomplète.";
     return;
   }
-  // Pas encore de backend : on confirme côté navigateur uniquement.
-  message.textContent = "Merci ! On te préviendra au lancement.";
-  form.reset();
+
+  submitButton.disabled = true;
+  message.textContent = "";
+  try {
+    const response = await fetch("/.netlify/functions/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    if (!response.ok) {
+      throw new Error("subscribe_failed");
+    }
+    message.textContent =
+      "Vérifie ta boîte mail pour confirmer ton inscription.";
+    form.reset();
+  } catch {
+    // L'adresse reste dans le champ pour réessayer facilement.
+    message.textContent =
+      "L'inscription n'a pas fonctionné, réessaie dans un instant.";
+  } finally {
+    submitButton.disabled = false;
+  }
 });
